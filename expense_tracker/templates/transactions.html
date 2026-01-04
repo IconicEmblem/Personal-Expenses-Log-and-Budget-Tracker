@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+        
+        <div class="card">
+            <h3>Add Transaction</h3>
+            <form method="POST" action="{{ url_for('transactions') }}">
+                <label>Type</label>
+                <select name="type">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label>Date</label>
+                <input type="date" name="date" required>
+
+                <label>Category</label>
+                <select name="category">
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Rent">Rent</option>
+                    <option value="Gym">Gym</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Description</label>
+                <input type="text" name="desc" placeholder="e.g. Lunch" required>
+
+                <label>Amount (PKR)</label>
+                <input type="number" name="amount" required>
+
+                <button type="submit">Add Record</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Transaction History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Desc</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for txn in transactions|reverse %}
+                    <tr>
+                        <td>{{ txn.date }}</td>
+                        <td><span style="background: #eee; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">{{ txn.category }}</span></td>
+                        <td>{{ txn.desc }}</td>
+                        <td class="{{ 'amount-income' if txn.type == 'income' else 'amount-expense' }}">
+                            {{ txn.amount }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

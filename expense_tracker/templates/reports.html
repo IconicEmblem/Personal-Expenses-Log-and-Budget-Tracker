@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Financial Reports</h2>
+    <div class="card">
+        <h3>Expense Breakdown by Category</h3>
+        <div style="height: 400px; width: 100%;">
+            <canvas id="expenseChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Get data passed from Flask
+    const labels = {{ labels | tojson }};
+    const data = {{ values | tojson }};
+
+    const ctx = document.getElementById('expenseChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: data,
+                backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796'],
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
+{% endblock %}

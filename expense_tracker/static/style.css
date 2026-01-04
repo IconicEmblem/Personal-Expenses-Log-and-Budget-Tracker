@@ -1,0 +1,100 @@
+:root {
+    --primary: #4e73df;
+    --success: #1cc88a;
+    --danger: #e74a3b;
+    --dark: #2c3e50;
+    --light: #f8f9fc;
+    --bg: #f3f4f6;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: var(--bg);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--dark);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+}
+.navbar .brand { 
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    color: var(--primary);
+    /* Add these lines to align text and image */
+    display: flex;
+    align-items: center;
+}
+
+.nav-img {
+    height: 40px; /* Controls size of logo */
+    width: auto; /* Maintains aspect ratio */
+    margin-right: 10px; /* Space between logo and text */
+    mix-blend-mode: screen;
+}
+
+/* Layouts */
+.container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+}
+
+/* Dashboard Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+.stat-box {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 8px;
+    color: white;
+}
+.bg-blue { background-color: var(--primary); }
+.bg-green { background-color: var(--success); }
+.bg-red { background-color: var(--danger); }
+
+/* Forms & Tables */
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+button:hover { opacity: 0.9; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+th { background-color: #f1f1f1; }
+.amount-expense { color: var(--danger); font-weight: bold; }
+.amount-income { color: var(--success); font-weight: bold; }

@@ -1,0 +1,22 @@
+{
+    "users": [],
+    "transactions": [
+        {
+            "id": 1,
+            "date": "2025-12-30",
+            "desc": "petrol for bike",
+            "category": "Transport",
+            "amount": 1000.0,
+            "type": "expense"
+        },
+        {
+            "id": 2,
+            "date": "2026-01-02",
+            "desc": "chocolate",
+            "category": "Food",
+            "amount": 200.0,
+            "type": "expense"
+        }
+    ],
+    "budget": 50000
+}
